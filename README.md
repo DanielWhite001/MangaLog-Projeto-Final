@@ -7,6 +7,8 @@ O MangáLog é uma estante pessoal de mangás. Cada review reúne o título da o
 
 ## Telas do aplicativo
 
+O botão **← Voltar para Minhas leituras** fica no topo do formulário durante a rolagem. Ele fecha a tela sem salvar o que foi digitado. Ao editar uma review, a versão anterior permanece na estante.
+
 Capturas do emulador Android API 37 com resenhas de exemplo. Uma instalação nova começa com a estante vazia.
 
 | Minhas leituras | Nova Review |
@@ -56,13 +58,13 @@ O DAO usa `ContentValues` para gravar e parâmetros `?` para selecionar por ID. 
 
 ## Testes automatizados
 
-A execução local do projeto no commit [bbc5c2a](https://github.com/DanielWhite001/MangaLog-Projeto-Final/commit/bbc5c2a) passou nos oito testes. Os três testes de Android rodaram em uma cópia com banco separado no emulador API 37.
+Os nove testes passaram. Os quatro testes de Android rodaram em uma cópia com banco separado no emulador API 37.
 
 | Grupo | Cobertura | Resultado |
 | --- | --- | --- |
 | T1 · [ValidadorTest](app/src/test/java/com/example/projetofinal/ValidadorTest.java) | Limpeza de espaços, ID, limites de tamanho, títulos, notas e opiniões inválidas | 5 de 5 |
 | T2 · [ReviewDAOTest](app/src/androidTest/java/com/example/projetofinal/ReviewDAOTest.java) | Reabertura do banco, apóstrofo no título, ordenação, títulos iguais, edição e exclusão por ID | 1 de 1 |
-| T3 · [EditorTest](app/src/androidTest/java/com/example/projetofinal/EditorTest.java) | Rascunho ao recriar a tela e fluxo de cadastro, edição, cancelamento e exclusão com Espresso | 2 de 2 |
+| T3 · [EditorTest](app/src/androidTest/java/com/example/projetofinal/EditorTest.java) | Retorno à estante sem salvar, rascunho ao recriar a tela e fluxo de cadastro, edição, cancelamento e exclusão com Espresso | 3 de 3 |
 
 ### Como repetir
 

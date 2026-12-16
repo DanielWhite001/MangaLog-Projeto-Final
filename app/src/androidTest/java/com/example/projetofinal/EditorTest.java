@@ -20,6 +20,21 @@ import static org.junit.Assert.*;
 public class EditorTest {
     private final Context contexto = InstrumentationRegistry.getInstrumentation().getTargetContext();
 
+    @Test public void voltarRetornaAEstanteSemSalvar() {
+        try (ReviewDAO dao = new ReviewDAO(contexto);
+             ActivityScenario<MainActivity> tela = ActivityScenario.launch(MainActivity.class)) {
+            int antes = dao.listar().size();
+            onView(withId(R.id.nova)).perform(click());
+            preencher(R.id.titulo, "Rascunho");
+            preencher(R.id.nota, "8");
+            preencher(R.id.texto, "Sem salvar");
+            onView(withId(R.id.texto)).perform(click());
+            onView(withId(R.id.voltar)).check(matches(isDisplayed())).perform(click());
+            onView(withId(R.id.nova)).check(matches(isDisplayed()));
+            assertEquals(antes, dao.listar().size());
+        }
+    }
+
     @Test public void mantemRascunhoAoRecriar() {
         try (ActivityScenario<EditorActivity> tela = ActivityScenario.launch(EditorActivity.class)) {
             preencher(R.id.titulo, "Lua");

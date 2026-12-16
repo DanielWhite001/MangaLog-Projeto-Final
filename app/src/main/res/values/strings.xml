@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">projeto final</string>
+    <string name="voltar_leituras">← Voltar para Minhas leituras</string>
 </resources>
