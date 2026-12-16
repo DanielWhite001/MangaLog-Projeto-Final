@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/editor"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F6F2E9"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:focusableInTouchMode="true">
+
+        <!--botão pra voltar-->
+        <Button
+            android:id="@+id/voltar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="minhas leituras"
+            android:textAllCaps="false"
+            android:textColor="#B72F30"
+            android:backgroundTint="#F6F2E9"/>
+
+        <TextView
+            android:id="@+id/cabecalho"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Nova Review"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            android:textColor="#24202B"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="24dp"/>
+
+        <!--título-->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Título do mangá"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#24202B"
+            android:labelFor="@id/titulo"/>
+
+        <EditText
+            android:id="@+id/titulo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Nome da obra"
+            android:inputType="textCapWords"
+            android:maxLines="1"
+            android:background="#FFFFFF"
+            android:textColor="#24202B"
+            android:textColorHint="#766F76"
+            android:padding="16dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="20dp"/>
+
+        <!--Notas-->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Nota de 1 a 10"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#24202B"
+            android:labelFor="@id/nota"/>
+
+        <EditText
+            android:id="@+id/nota"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Ex. 9"
+            android:inputType="number"
+            android:background="#FFFFFF"
+            android:textColor="#24202B"
+            android:textColorHint="#766F76"
+            android:padding="16dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- review -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Sua Review"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#24202B"
+            android:labelFor="@id/texto"/>
+
+        <EditText
+            android:id="@+id/texto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="O que mais chamou sua atenção?"
+            android:inputType="textMultiLine|textCapSentences"
+            android:gravity="top|start"
+            android:minLines="5"
+            android:background="#FFFFFF"
+            android:textColor="#24202B"
+            android:textColorHint="#766F76"
+            android:padding="16dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="24dp"/>
+
+        <Button
+            android:id="@+id/salvar"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Salvar Review"
+            android:textSize="16sp"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#C63536"/>
+
+        <!-- Botão excluir -->
+        <Button
+            android:id="@+id/excluir"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Excluir Review"
+            android:textSize="16sp"
+            android:textAllCaps="false"
+            android:textColor="#B72F30"
+            android:backgroundTint="#F6F2E9"
+            android:layout_marginTop="8dp"
+            android:visibility="gone"/>
+
+    </LinearLayout>
+
+</ScrollView>
