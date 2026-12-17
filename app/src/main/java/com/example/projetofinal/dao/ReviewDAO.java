@@ -10,22 +10,34 @@ import com.example.projetofinal.modelo.Review;
 import java.util.ArrayList;
 import java.util.List;
 
+/** Executa o CRUD das resenhas. Use uma instância por bloco try-with-resources. */
 public final class ReviewDAO implements AutoCloseable {
 
     private final Banco banco;
 
+    /**
+     * Prepara o acesso ao banco local.
+     * @param contexto contexto Android usado para obter o contexto da aplicação
+     */
     public ReviewDAO(Context contexto) {
         banco = new Banco(contexto);
     }
 
-    // Cadastra uma nova resenha
+    /**
+     * Insere uma resenha com ID gerado pelo SQLite.
+     * @param review resenha validada
+     * @return ID da nova linha
+     */
     public long cadastrar(Review review) {
 
         return banco.getWritableDatabase()
                 .insertOrThrow("reviews", null, valores(review));
     }
 
-    // Lista todas as resenhas em ordem alfabética
+    /**
+     * Consulta a estante por título, com o maior ID primeiro em caso de empate.
+     * @return lista ordenada, vazia quando não há resenhas
+     */
     public List<Review> listar() {
 
         List<Review> lista = new ArrayList<>();
@@ -44,7 +56,11 @@ public final class ReviewDAO implements AutoCloseable {
         return lista;
     }
 
-    // Busca uma resenha pelo ID
+    /**
+     * Busca uma resenha pela chave primária.
+     * @param id identificador da resenha
+     * @return resenha encontrada ou {@code null} se não existir
+     */
     public Review buscarPorId(long id) {
 
         String sql = "SELECT * FROM reviews WHERE id = ?";
@@ -60,7 +76,11 @@ public final class ReviewDAO implements AutoCloseable {
         }
     }
 
-    // Atualiza uma resenha existente
+    /**
+     * Atualiza os campos da resenha identificada pelo ID.
+     * @param review resenha validada com o ID original
+     * @throws SQLiteException se a resenha não existir ou a gravação falhar
+     */
     public void editar(Review review) {
 
         int linhas = banco.getWritableDatabase().update(
@@ -73,7 +93,11 @@ public final class ReviewDAO implements AutoCloseable {
         verificar(linhas);
     }
 
-    // Exclui uma resenha pelo ID
+    /**
+     * Remove a resenha após confirmação na tela.
+     * @param id identificador da resenha
+     * @throws SQLiteException se a resenha não existir ou a remoção falhar
+     */
     public void excluir(long id) {
 
         int linhas = banco.getWritableDatabase().delete(
@@ -123,7 +147,7 @@ public final class ReviewDAO implements AutoCloseable {
         }
     }
 
-    // Fecha a conexão com o banco
+    /** Fecha a conexão mantida pelo auxiliar SQLite. */
     @Override
     public void close() {
         banco.close();

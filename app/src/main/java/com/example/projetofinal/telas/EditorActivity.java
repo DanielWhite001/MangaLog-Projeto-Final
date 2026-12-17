@@ -108,7 +108,7 @@ public class EditorActivity extends AppCompatActivity {
             texto.setText(review.texto);
 
         } catch (SQLiteException erro) {
-            mensagem("Erro ao carregar a review.");
+            ErroBanco.informar(this, "Erro ao carregar a review.", erro);
             finish();
         }
     }
@@ -144,7 +144,7 @@ public class EditorActivity extends AppCompatActivity {
 
         } catch (SQLiteException erro) {
 
-            mensagem("Erro ao salvar a review.");
+            ErroBanco.informar(this, "Erro ao salvar a review.", erro);
         }
     }
 
@@ -173,7 +173,7 @@ public class EditorActivity extends AppCompatActivity {
 
         } catch (SQLiteException erro) {
 
-            mensagem("Erro ao excluir a review.");
+            ErroBanco.informar(this, "Erro ao excluir a review.", erro);
         }
     }
 

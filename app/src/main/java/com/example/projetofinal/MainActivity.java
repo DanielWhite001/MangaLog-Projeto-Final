@@ -5,7 +5,7 @@ import android.database.sqlite.SQLiteException;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
-import android.widget.Toast;
+import com.example.projetofinal.telas.ErroBanco;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -129,11 +129,7 @@ public class MainActivity extends AppCompatActivity {
 
         } catch (SQLiteException erro) {
 
-            Toast.makeText(
-                    this,
-                    "Erro ao carregar as reviews.",
-                    Toast.LENGTH_LONG
-            ).show();
+            ErroBanco.informar(this, "Erro ao carregar as reviews.", erro);
         }
     }
 }
